@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9f3e9">
+<title>소소한 생활픽 | @soso.lifepick</title>
+<meta name="description" content="살림템부터 생활용품까지, 일상이 편해지는 픽 🌿 소소한 생활픽(@soso.lifepick) 링크 모음">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/momo.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --cream: #fffaf2;
+    --cream-2: #fdf2e3;
+    --mint-100: #e8f8f1;
+    --mint-200: #c9efe1;
+    --mint-300: #9fe0ca;
+    --mint-500: #3fb79a;
+    --mint-700: #1f8a71;
+    --brown-900: #3a2b22;
+    --brown-700: #5a4638;
+    --brown-500: #7d6858;
+    --white: #ffffff;
+    --pink: #ff8fb1;
+    --pink-soft: #ffe3ec;
+    --shadow: 0 8px 22px rgba(90, 70, 56, .08);
+    --radius: 22px;
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--brown-900);
+    background:
+      radial-gradient(1200px 480px at 50% -120px, var(--mint-200) 0%, rgba(201, 239, 225, 0) 70%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 18px 48px;
+  }
+
+  /* ── 상단 프로필 ───────────────────────────── */
+  header.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0 20px;
+  }
+  .avatar {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: var(--mint-100);
+    border: 4px solid var(--white);
+    box-shadow: 0 0 0 4px var(--mint-200), 0 10px 24px rgba(63, 183, 154, .22);
+  }
+  header.profile h1 {
+    margin: 16px 0 6px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--brown-900);
+  }
+  .tagline {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--brown-700);
+  }
+  .handle {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mint-700);
+    letter-spacing: .01em;
+  }
+  .insta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffb37c 0%, #ff7f9e 55%, #c566d9 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(255, 127, 158, .32);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .insta-btn:active { transform: scale(.97); }
+  .insta-btn svg { flex: none; }
+
+  /* ── 카테고리 필터 칩 ───────────────────────── */
+  nav.filters {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    margin: 0 -18px 14px;
+    padding: 10px 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    background: rgba(255, 250, 242, .88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  nav.filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--mint-200);
+    background: var(--white);
+    color: var(--brown-700);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"] {
+    background: var(--mint-500);
+    border-color: var(--mint-500);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(63, 183, 154, .3);
+  }
+  .chip:focus-visible { outline: 2px solid var(--mint-700); outline-offset: 2px; }
+
+  /* ── 상품 카드 ─────────────────────────────── */
+  main { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    position: relative;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 18px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201, 239, 225, .7);
+    animation: pop .22s ease both;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    background: var(--mint-100);
+    color: var(--mint-700);
+  }
+  .tag.is-kitchen  { background: #fff0dd; color: #b0681b; }
+  .tag.is-fridge   { background: #e6f1ff; color: #2b6cb0; }
+  .tag.is-charge   { background: #f2ebff; color: #6b4bb8; }
+  .badge-new {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .01em;
+    background: var(--pink-soft);
+    color: #d6427a;
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    color: var(--brown-900);
+  }
+  .card p.desc {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--brown-700);
+  }
+  .buy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 18px;
+    border-radius: 16px;
+    background: var(--mint-500);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 6px 14px rgba(63, 183, 154, .28);
+    transition: transform .12s ease, background .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .buy-btn:active { transform: scale(.98); background: var(--mint-700); }
+  .buy-btn:focus-visible { outline: 2px solid var(--mint-700); outline-offset: 2px; }
+  .buy-btn .arrow { transition: transform .15s ease; }
+  .buy-btn:hover .arrow { transform: translateX(3px); }
+
+  .empty {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--brown-500);
+    font-size: 16px;
+  }
+
+  /* ── 하단 안내 ─────────────────────────────── */
+  footer {
+    margin-top: 26px;
+    padding: 18px 16px 20px;
+    border-radius: var(--radius);
+    background: var(--mint-100);
+    border: 1px solid var(--mint-200);
+    text-align: center;
+  }
+  footer .sign {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--mint-700);
+  }
+  footer p.disclosure {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--brown-700);
+  }
+  footer p.note {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--brown-500);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="profile">
+    <img class="avatar" src="assets/momo.png" width="360" height="360" alt="소소한 생활픽 모모 캐릭터 프로필 사진">
+    <h1>소소한 생활픽</h1>
+    <p class="tagline">살림템부터 생활용품까지, 일상이 편해지는 픽 🌿</p>
+    <p class="handle">@soso.lifepick</p>
+    <a class="insta-btn" href="https://www.instagram.com/soso.lifepick/" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect>
+        <circle cx="12" cy="12" r="4.3"></circle>
+        <circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"></circle>
+      </svg>
+      @soso.lifepick 인스타 바로가기
+    </a>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="카테고리 필터"></nav>
+
+  <main id="products" aria-live="polite"></main>
+
+  <footer>
+    <p class="sign">오늘도 소소하게 편해지기 🌿</p>
+    <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="note">가격·재고·배송 조건은 쿠팡에서 실시간으로 달라질 수 있어요. 구매 전 상품 페이지에서 꼭 확인해 주세요.</p>
+  </footer>
+
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   상품 데이터 — 새 상품을 추가할 때는 아래 배열 맨 위(최신순)에
+   한 줄 블록을 추가하고 저장소에 올리면 자동으로 배포됩니다.
+   · category : "단열템" | "주방템" | "냉장고템" | "충전템"
+   · url      : 쿠팡 파트너스 단축 링크 (한 글자도 바꾸지 말 것!)
+   · badge    : 선택 항목 (예: "NEW · 오늘 릴스"). 없으면 지워 주세요.
+   ════════════════════════════════════════════════════════════ */
+const PRODUCTS = [
+  {
+    category: "단열템",
+    title: "단열템 1. 탐사 국내생산 3중 단열뽁뽁이",
+    desc: "창문 유리가 차가울 때! 3중 기포층으로 찬 공기를 막아 주는 국내생산 뽁뽁이.",
+    url: "https://link.coupang.com/a/jDsuRocjsq",
+    badge: "NEW · 오늘 릴스"
+  },
+  {
+    category: "주방템",
+    title: "주방템 1. 아스토니쉬 멀티 찌든때 키친샤인",
+    desc: "탄 냄비 바닥부터 싱크대 물때까지, 고운 수정 가루로 반짝 문질러 닦는 클리너.",
+    url: "https://link.coupang.com/a/jBcNAV8MhM"
+  },
+  {
+    category: "냉장고템",
+    title: "냉장고템 1. 도어포켓 정리함",
+    desc: "냉장고 문 칸에 쏙 걸어 쓰는 정리함. 작은 소스·음료를 한눈에 찾기 좋아요.",
+    url: "https://link.coupang.com/a/jztt47kY0a"
+  },
+  {
+    category: "냉장고템",
+    title: "냉장고템 2. 회전 트레이",
+    desc: "돌리기만 하면 안쪽 양념통이 앞으로! 냉장고·선반 구석까지 꺼내기 쉬워요.",
+    url: "https://link.coupang.com/a/jztwX7pGAC"
+  },
+  {
+    category: "냉장고템",
+    title: "냉장고템 3. 봉지집게",
+    desc: "뜯은 과자·조미료 봉지, 꾹 집어 세워 두는 봉지집게.",
+    url: "https://link.coupang.com/a/jzty5EgTIa"
+  },
+  {
+    category: "충전템",
+    title: "충전템 1. 침대 걸이형 수납함",
+    desc: "침대 옆에 걸어 두는 수납함. 충전기·안경·리모컨을 손 닿는 곳에.",
+    url: "https://link.coupang.com/a/jxTsWxNax2"
+  },
+  {
+    category: "충전템",
+    title: "충전템 2. 벨크로 케이블타이 롤",
+    desc: "길이에 맞춰 잘라 쓰는 벨크로 타이. 뒤엉킨 케이블을 깔끔하게 정리.",
+    url: "https://link.coupang.com/a/jxTumdXFlY"
+  }
+];
+
+/* 카테고리 필터 순서 (상단 칩) */
+const CATEGORIES = ["전체", "단열템", "주방템", "냉장고템", "충전템"];
+
+const CATEGORY_CLASS = {
+  "주방템": "is-kitchen",
+  "냉장고템": "is-fridge",
+  "충전템": "is-charge"
+};
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+let currentCategory = "전체";
+
+function renderFilters() {
+  const nav = document.getElementById("filters");
+  nav.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.textContent = cat;
+    btn.setAttribute("aria-pressed", cat === currentCategory ? "true" : "false");
+    btn.addEventListener("click", () => {
+      currentCategory = cat;
+      renderFilters();
+      renderProducts();
+    });
+    nav.appendChild(btn);
+  });
+}
+
+function renderProducts() {
+  const list = document.getElementById("products");
+  const items = currentCategory === "전체"
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.category === currentCategory);
+
+  if (items.length === 0) {
+    list.innerHTML = '<p class="empty">아직 준비 중인 상품이에요. 곧 채워질 거예요 🌿</p>';
+    return;
+  }
+
+  list.innerHTML = items.map(p => {
+    const cls = CATEGORY_CLASS[p.category] ? " " + CATEGORY_CLASS[p.category] : "";
+    const badge = p.badge ? `<span class="badge-new">${escapeHtml(p.badge)}</span>` : "";
+    return `
+      <article class="card">
+        <div class="card-head">
+          <span class="tag${cls}">${escapeHtml(p.category)}</span>
+          ${badge}
+        </div>
+        <h2>${escapeHtml(p.title)}</h2>
+        <p class="desc">${escapeHtml(p.desc)}</p>
+        <a class="buy-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer sponsored">
+          쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </article>`;
+  }).join("");
+}
+
+renderFilters();
+renderProducts();
+</script>
+</body>
+</html>
