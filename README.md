@@ -23,7 +23,7 @@ README.md           이 문서
 
 ```js
   {
-    category: "단열템",                 // 청소템 | 단열템 | 주방템 | 냉장고템 | 충전템 (필터 칩과 연결)
+    category: "단열템",                 // 홈카페템 | 청소템 | 단열템 | 주방템 | 냉장고템 | 충전템 (필터 칩과 연결)
     title: "단열템 2. 상품 이름",        // 카드 제목 (카테고리 번호. 상품명)
     desc: "한 줄 설명이 들어갑니다.",     // 카드 설명 (한 문장, 짧고 담백하게)
     url: "https://link.coupang.com/a/XXXX", // 쿠팡 파트너스 단축 링크 — 한 글자도 바꾸지 말 것!
@@ -33,22 +33,23 @@ README.md           이 문서
 
 - 저장 후 GitHub(`main` 브랜치)에 올리면 1~2분 안에 GitHub Pages에 자동 반영됩니다.
 - `category`는 아래 `CATEGORIES` 배열의 이름과 똑같이 맞춰야 필터 칩에 잡힙니다.
-  - 현재 순서: `전체 / 청소템 / 단열템 / 주방템 / 냉장고템 / 충전템`
+  - 현재 순서: `전체 / 홈카페템 / 청소템 / 단열템 / 주방템 / 냉장고템 / 충전템`
   - 새 카테고리 색을 바꾸고 싶으면 CSS의 `.tag.is-*` 클래스에 색 한 쌍만 추가하면 됩니다.
 - `NEW` 배지가 오래된 상품에 남아 있지 않게, 새 릴스를 올린 날에만 붙이고 다음에 추가할 때 지워 주세요.
 
-## 현재 등록된 상품 (최신순 8개)
+## 현재 등록된 상품 (최신순 9개)
 
 | # | 카테고리 | 상품명 | 배지 | 단축 링크 |
 |---|---|---|---|---|
-| 1 | 청소템 | 청소템 1. 코멧 스프레이 밀대걸레 세트 | — | https://link.coupang.com/a/jE5HG55ljE |
-| 2 | 단열템 | 단열템 1. 탐사 국내생산 3중 단열뽁뽁이 | NEW · 오늘 릴스 | https://link.coupang.com/a/jDsuRocjsq |
-| 3 | 주방템 | 주방템 1. 아스토니쉬 멀티 찌든때 키친샤인 | — | https://link.coupang.com/a/jBcNAV8MhM |
-| 4 | 냉장고템 | 냉장고템 1. 도어포켓 정리함 | — | https://link.coupang.com/a/jztt47kY0a |
-| 5 | 냉장고템 | 냉장고템 2. 회전 트레이 | — | https://link.coupang.com/a/jztwX7pGAC |
-| 6 | 냉장고템 | 냉장고템 3. 봉지집게 | — | https://link.coupang.com/a/jzty5EgTIa |
-| 7 | 충전템 | 충전템 1. 침대 걸이형 수납함 | — | https://link.coupang.com/a/jxTsWxNax2 |
-| 8 | 충전템 | 충전템 2. 벨크로 케이블타이 롤 | — | https://link.coupang.com/a/jxTumdXFlY |
+| 1 | 홈카페템 | 홈카페템 1. 전동 우유 거품기 | NEW · 오늘 릴스 | https://link.coupang.com/a/jGvHsyVC1Y |
+| 2 | 청소템 | 청소템 1. 코멧 스프레이 밀대걸레 세트 | — | https://link.coupang.com/a/jE5HG55ljE |
+| 3 | 단열템 | 단열템 1. 탐사 국내생산 3중 단열뽁뽁이 | — | https://link.coupang.com/a/jDsuRocjsq |
+| 4 | 주방템 | 주방템 1. 아스토니쉬 멀티 찌든때 키친샤인 | — | https://link.coupang.com/a/jBcNAV8MhM |
+| 5 | 냉장고템 | 냉장고템 1. 도어포켓 정리함 | — | https://link.coupang.com/a/jztt47kY0a |
+| 6 | 냉장고템 | 냉장고템 2. 회전 트레이 | — | https://link.coupang.com/a/jztwX7pGAC |
+| 7 | 냉장고템 | 냉장고템 3. 봉지집게 | — | https://link.coupang.com/a/jzty5EgTIa |
+| 8 | 충전템 | 충전템 1. 침대 걸이형 수납함 | — | https://link.coupang.com/a/jxTsWxNax2 |
+| 9 | 충전템 | 충전템 2. 벨크로 케이블타이 롤 | — | https://link.coupang.com/a/jxTumdXFlY |
 
 ## 꼭 지켜야 할 것
 

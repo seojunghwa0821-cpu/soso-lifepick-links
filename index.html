@@ -185,6 +185,8 @@
     background: var(--mint-100);
     color: var(--mint-700);
   }
+  .tag.is-cafe     { background: #fbe7da; color: #a2522a; }
+  .tag.is-clean    { background: #e0f4f2; color: #17787a; }
   .tag.is-kitchen  { background: #fff0dd; color: #b0681b; }
   .tag.is-fridge   { background: #e6f1ff; color: #2b6cb0; }
   .tag.is-charge   { background: #f2ebff; color: #6b4bb8; }
@@ -312,11 +314,18 @@
 /* ════════════════════════════════════════════════════════════
    상품 데이터 — 새 상품을 추가할 때는 아래 배열 맨 위(최신순)에
    한 줄 블록을 추가하고 저장소에 올리면 자동으로 배포됩니다.
-   · category : "청소템" | "단열템" | "주방템" | "냉장고템" | "충전템"
+   · category : "홈카페템" | "청소템" | "단열템" | "주방템" | "냉장고템" | "충전템"
    · url      : 쿠팡 파트너스 단축 링크 (한 글자도 바꾸지 말 것!)
    · badge    : 선택 항목 (예: "NEW · 오늘 릴스"). 없으면 지워 주세요.
    ════════════════════════════════════════════════════════════ */
 const PRODUCTS = [
+  {
+    category: "홈카페템",
+    title: "홈카페템 1. 전동 우유 거품기",
+    desc: "떨어뜨려 테이프 감고도 1년째 멀쩡해요! 꿀팁: 우유는 컵 절반만 넣어야 안 넘쳐요.",
+    url: "https://link.coupang.com/a/jGvHsyVC1Y",
+    badge: "NEW · 오늘 릴스"
+  },
   {
     category: "청소템",
     title: "청소템 1. 코멧 스프레이 밀대걸레 세트",
@@ -327,8 +336,7 @@ const PRODUCTS = [
     category: "단열템",
     title: "단열템 1. 탐사 국내생산 3중 단열뽁뽁이",
     desc: "창문 유리가 차가울 때! 3중 기포층으로 찬 공기를 막아 주는 국내생산 뽁뽁이.",
-    url: "https://link.coupang.com/a/jDsuRocjsq",
-    badge: "NEW · 오늘 릴스"
+    url: "https://link.coupang.com/a/jDsuRocjsq"
   },
   {
     category: "주방템",
@@ -369,9 +377,11 @@ const PRODUCTS = [
 ];
 
 /* 카테고리 필터 순서 (상단 칩) */
-const CATEGORIES = ["전체", "청소템", "단열템", "주방템", "냉장고템", "충전템"];
+const CATEGORIES = ["전체", "홈카페템", "청소템", "단열템", "주방템", "냉장고템", "충전템"];
 
 const CATEGORY_CLASS = {
+  "홈카페템": "is-cafe",
+  "청소템": "is-clean",
   "주방템": "is-kitchen",
   "냉장고템": "is-fridge",
   "충전템": "is-charge"
