@@ -190,6 +190,7 @@
   .tag.is-kitchen  { background: #fff0dd; color: #b0681b; }
   .tag.is-fridge   { background: #e6f1ff; color: #2b6cb0; }
   .tag.is-charge   { background: #f2ebff; color: #6b4bb8; }
+  .tag.is-skin     { background: #ffe9f0; color: #bb3f68; }
   .badge-new {
     display: inline-flex;
     align-items: center;
@@ -215,6 +216,17 @@
     font-size: 16px;
     line-height: 1.6;
     color: var(--brown-700);
+  }
+  .card p.price {
+    display: inline-block;
+    margin: -4px 0 16px;
+    padding: 6px 13px;
+    border-radius: 10px;
+    background: #fff4dc;
+    color: #9c5a0d;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
   }
   .buy-btn {
     display: flex;
@@ -314,17 +326,25 @@
 /* ════════════════════════════════════════════════════════════
    상품 데이터 — 새 상품을 추가할 때는 아래 배열 맨 위(최신순)에
    한 줄 블록을 추가하고 저장소에 올리면 자동으로 배포됩니다.
-   · category : "홈카페템" | "청소템" | "단열템" | "주방템" | "냉장고템" | "충전템"
+   · category : "홈카페템" | "청소템" | "단열템" | "주방템" | "냉장고템" | "충전템" | "스킨템"
    · url      : 쿠팡 파트너스 단축 링크 (한 글자도 바꾸지 말 것!)
+   · price    : 선택 항목 (예: "쿠팡 3만 원대"). 없으면 이 줄을 지워 주세요.
    · badge    : 선택 항목 (예: "NEW · 오늘 릴스"). 없으면 지워 주세요.
    ════════════════════════════════════════════════════════════ */
 const PRODUCTS = [
   {
+    category: "스킨템",
+    title: "스킨템 1. 라로슈포제 시카플라스트 멀티 리페어 크림 B5 (100mL)",
+    desc: "B5+ 밤보다 가볍게 펴 발리는 겨울철 속건조·장벽 케어 라이트 크림",
+    price: "쿠팡 3만 원대",
+    url: "https://link.coupang.com/a/jJFF6OcY9c",
+    badge: "NEW · 오늘 릴스"
+  },
+  {
     category: "홈카페템",
     title: "홈카페템 1. 전동 우유 거품기",
     desc: "떨어뜨려 테이프 감고도 1년째 멀쩡해요! 꿀팁: 우유는 컵 절반만 넣어야 안 넘쳐요.",
-    url: "https://link.coupang.com/a/jGvHsyVC1Y",
-    badge: "NEW · 오늘 릴스"
+    url: "https://link.coupang.com/a/jGvHsyVC1Y"
   },
   {
     category: "청소템",
@@ -377,14 +397,15 @@ const PRODUCTS = [
 ];
 
 /* 카테고리 필터 순서 (상단 칩) */
-const CATEGORIES = ["전체", "홈카페템", "청소템", "단열템", "주방템", "냉장고템", "충전템"];
+const CATEGORIES = ["전체", "홈카페템", "청소템", "단열템", "주방템", "냉장고템", "충전템", "스킨템"];
 
 const CATEGORY_CLASS = {
   "홈카페템": "is-cafe",
   "청소템": "is-clean",
   "주방템": "is-kitchen",
   "냉장고템": "is-fridge",
-  "충전템": "is-charge"
+  "충전템": "is-charge",
+  "스킨템": "is-skin"
 };
 
 function escapeHtml(s) {
@@ -427,6 +448,7 @@ function renderProducts() {
   list.innerHTML = items.map(p => {
     const cls = CATEGORY_CLASS[p.category] ? " " + CATEGORY_CLASS[p.category] : "";
     const badge = p.badge ? `<span class="badge-new">${escapeHtml(p.badge)}</span>` : "";
+    const price = p.price ? `<p class="price">${escapeHtml(p.price)}</p>` : "";
     return `
       <article class="card">
         <div class="card-head">
@@ -435,6 +457,7 @@ function renderProducts() {
         </div>
         <h2>${escapeHtml(p.title)}</h2>
         <p class="desc">${escapeHtml(p.desc)}</p>
+        ${price}
         <a class="buy-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer sponsored">
           쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span>
         </a>
