@@ -328,7 +328,7 @@
    한 줄 블록을 추가하고 저장소에 올리면 자동으로 배포됩니다.
    · category : "홈카페템" | "청소템" | "단열템" | "주방템" | "냉장고템" | "충전템" | "스킨템"
    · label    : 선택 항목. 카드 위 태그에 보여 줄 이름 (예: "스킨템 1"). 없으면 category를 그대로 보여 줍니다.
-   · title    : 영상 제목 그대로 — 릴스에 나온 문구와 같은 이름으로 적습니다.
+   · title    : 영상 제목 그대로 — 릴스에 나온 문구와 같은 이름으로 적습니다. 줄을 바꾸고 싶은 곳에 \n (예: "이브날, 찬바람 맞고\n집에 와서 바른 딱 하나").
    · url      : 쿠팡 파트너스 단축 링크 (한 글자도 바꾸지 말 것!)
    · price    : 선택 항목 (예: "쿠팡 3만 원대"). 없으면 이 줄을 지워 주세요.
    · badge    : 선택 항목 (예: "NEW · 오늘 릴스"). 없으면 지워 주세요.
@@ -337,7 +337,7 @@ const PRODUCTS = [
   {
     category: "스킨템",
     label: "스킨템 1",
-    title: "이브날, 찬바람 맞고 집에 와서 바른 딱 하나",
+    title: "이브날, 찬바람 맞고\n집에 와서 바른 딱 하나",
     desc: "라로슈포제 시카플라스트 멀티 리페어 크림 B5 (100mL) · B5+ 밤보다 가볍게 펴 발리는 겨울철 속건조·장벽 케어 라이트 크림",
     price: "쿠팡 3만 원대",
     url: "https://link.coupang.com/a/jJFF6OcY9c",
@@ -360,7 +360,7 @@ const PRODUCTS = [
   {
     category: "단열템",
     label: "단열템 1",
-    title: "보일러 몇 도 틀었냐고? 21도인데 따뜻한 이유",
+    title: "보일러 몇 도 틀었냐고?\n21도인데 따뜻한 이유",
     desc: "탐사 국내생산 3중 단열뽁뽁이 · 창문 유리가 차가울 때! 3중 기포층으로 찬 공기를 막아 주는 국내생산 뽁뽁이.",
     url: "https://link.coupang.com/a/jDsuRocjsq"
   },
@@ -462,7 +462,7 @@ function renderProducts() {
           <span class="tag${cls}">${escapeHtml(p.label || p.category)}</span>
           ${badge}
         </div>
-        <h2>${escapeHtml(p.title)}</h2>
+        <h2>${escapeHtml(p.title).replace(/\n/g, "<br>")}</h2>
         <p class="desc">${escapeHtml(p.desc)}</p>
         ${price}
         <a class="buy-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer sponsored">
